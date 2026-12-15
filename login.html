@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign in · EventSync{% endblock %}
+{% block heading %}Welcome to EventSync{% endblock %}
+{% block content %}
+<div class="auth-layout">
+  <div class="auth-copy"><span class="pill lavender">ONE SPACE. EVERY WORKSHOP.</span><h1>Bring every<br><em>moment together.</em></h1><p>Plan sessions, welcome participants and keep attendance in sync — all from one simple workspace.</p>
+    <div class="auth-points"><div>✦ &nbsp; Role-based workspaces</div><div>✦ &nbsp; Secure check-in codes</div><div>✦ &nbsp; Live attendance overview</div></div>
+  </div>
+  <div class="panel auth-card"><div class="panel-kicker">YOUR WORKSPACE</div><h2>Sign in</h2><p class="muted">Use your EventSync account to continue.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Email address<input type="email" name="email" placeholder="you@college.edu" required autocomplete="username"></label>
+      <label>Password<input type="password" name="password" placeholder="Enter your password" required autocomplete="current-password"></label>
+      <label>Continue as<select name="role" required><option value="organizer">Organizer</option><option value="participant">Participant</option><option value="volunteer">Volunteer Checker</option></select></label>
+      <button class="btn primary full">Sign in <span>→</span></button>
+    </form>
+    <div class="auth-divider"><span>NEW TO EVENTSYNC?</span></div>
+    <details class="register-details"><summary>Create participant account</summary>
+      <form method="post" action="{{ url_for('auth.register_account') }}" class="form-stack compact">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Student name<input name="name" required></label><label>Student ID / Register number<input name="student_id" required></label>
+        <label>Email<input type="email" name="email" required></label><label>Password (minimum 8 characters)<input type="password" name="password" minlength="8" required></label>
+        <div class="two-col"><label>Department<input name="department" placeholder="CSE"></label><label>Year<select name="year"><option value="">Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></label></div>
+        <button class="btn secondary full">Create account</button>
+      </form>
+    </details>
+  </div>
+</div>
+{% endblock %}

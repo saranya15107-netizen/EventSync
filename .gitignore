@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+eventsynс.db
+eventsynс.db-journal
+eventsync.db
+eventsync.db-journal
+instance/
+.pytest_cache/

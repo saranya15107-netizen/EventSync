@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Organizer overview · EventSync{% endblock %}
+{% block heading %}Organizer overview{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h2>Your workshops at a glance</h2><p class="muted">A live snapshot of registrations and attendance.</p></div><a class="btn primary" href="{{ url_for('organizer.home') }}">Manage workshops <span>→</span></a></div>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-icon lavender-bg">▦</span><span class="stat-label">Workshops</span><strong id="workshops">—</strong><small>Created by you</small></div>
+  <div class="stat-card"><span class="stat-icon peach-bg">◎</span><span class="stat-label">Total capacity</span><strong id="capacity">—</strong><small>Available seats planned</small></div>
+  <div class="stat-card"><span class="stat-icon mint-bg">♙</span><span class="stat-label">Registrations</span><strong id="registered">—</strong><small>Confirmed participants</small></div>
+  <div class="stat-card"><span class="stat-icon blue-bg">✓</span><span class="stat-label">Checked in</span><strong id="checked_in">—</strong><small><span id="pending">—</span> pending check-ins</small></div>
+</div>
+<div class="content-grid">
+  <div class="panel"><div class="panel-head"><div><div class="panel-kicker">ACTIVITY FEED</div><h3>Recent activity</h3></div><span class="live-label"><i></i> Auto-refresh · 10 sec</span></div><div id="activity" class="activity-list"><p class="muted">Loading activity…</p></div></div>
+  <div class="panel soft-panel"><div class="panel-kicker">QUICK ACTION</div><h3>Keep things moving</h3><p class="muted">Create a workshop, set up its session and assign a volunteer checker.</p><a class="btn secondary full" href="{{ url_for('organizer.home') }}">Open organizer workspace →</a><div class="tip-box">Tip: Assign volunteers only to the sessions they are responsible for checking.</div></div>
+</div>
+<script>window.EVENTSYNC_STATS_URL = {{ url_for('dashboard.stats')|tojson }};</script>
+{% endblock %}

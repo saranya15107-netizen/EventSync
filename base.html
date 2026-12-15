@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EventSync{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard.index') }}"><span class="brand-mark">E</span><span>EventSync<small>WORKSHOP MANAGEMENT</small></span></a>
+      {% if current_user.is_authenticated %}
+      <div class="side-label">WORKSPACE</div>
+      {% if current_user.role == 'organizer' %}
+        <a class="nav-link" href="{{ url_for('dashboard.index') }}">◫ &nbsp; Overview</a>
+        <a class="nav-link" href="{{ url_for('organizer.home') }}">▦ &nbsp; Workshops</a>
+      {% elif current_user.role == 'participant' %}
+        <a class="nav-link" href="{{ url_for('participant.home') }}">▤ &nbsp; Browse workshops</a>
+      {% else %}
+        <a class="nav-link" href="{{ url_for('volunteer.home') }}">✓ &nbsp; Check-in desk</a>
+      {% endif %}
+      <div class="sidebar-bottom">
+        <div class="user-mini"><span class="avatar">{{ current_user.name[:1]|upper }}</span><span><b>{{ current_user.name }}</b><small>{{ current_user.role|title }}</small></span></div>
+        <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout" type="submit">Sign out ↗</button></form>
+      </div>
+      {% else %}
+      <div class="side-note">A calmer way to plan, manage and check in to workshops.</div>
+      {% endif %}
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">EVENT MANAGEMENT PLATFORM</span><div class="page-heading">{% block heading %}Welcome back{% endblock %}</div></div><div class="top-chip"><span class="pulse"></span> System ready</div></header>
+      <section class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer>EventSync <span>•</span> Workshop operations, made simple.</footer>
+    </main>
+  </div>
+</body></html>
